@@ -1,0 +1,705 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>Waqas Mahsood — Software Engineer · Playable Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito+Sans:opsz,wght@6..12,500;6..12,700;6..12,800;6..12,900&display=swap" rel="stylesheet">
+<style>
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2rem}
+  body{padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+  :root{
+    --ink:#052e22; --muted:#38604f; --sky:#a7f3d0; --sky2:#ecfdf5;
+    --grass:#10b981; --coral:#059669; --coral-dark:#065f46; --yellow:#facc15;
+    --violet:#0f766e; --teal:#0f766e; --paper:#fffbeb; --line:#052e22;
+    --shadow:0 6px 0 var(--ink);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Nunito Sans",system-ui,sans-serif;color:var(--ink);background:var(--sky2);overflow-x:hidden}
+  a{color:inherit}
+  .wrap{width:min(1220px,100% - 40px);margin-inline:auto}
+  /* ---------- hero sky ---------- */
+  .sky{position:relative;background:linear-gradient(180deg,#6ee7b7 0%,#a7f3d0 55%,#ecfdf5 100%);overflow:hidden}
+  .sun{position:absolute;width:150px;height:150px;border-radius:50%;background:var(--yellow);border:4px solid var(--ink);top:-58px;right:6%;box-shadow:0 0 0 18px rgba(255,210,63,.28)}
+  .cloud{position:absolute;background:#fff;border:3px solid var(--ink);border-radius:999px;height:38px;opacity:.95;animation:drift 26s linear infinite}
+  .cloud::before,.cloud::after{content:"";position:absolute;background:#fff;border:3px solid var(--ink);border-radius:50%}
+  .cloud::before{width:44px;height:44px;left:18px;top:-26px;border-bottom-color:transparent}
+  .cloud::after{width:30px;height:30px;right:16px;top:-17px;border-bottom-color:transparent}
+  .c1{width:130px;top:74px;left:-30px}
+  .c2{width:96px;top:150px;right:22%;animation-duration:34s;animation-delay:-12s;transform:scale(.8)}
+  @keyframes drift{0%{translate:-40px 0}50%{translate:70px 0}100%{translate:-40px 0}}
+  nav{position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 0 6px}
+  .brand{display:flex;align-items:center;gap:11px;font-family:Fredoka,sans-serif;font-weight:700;font-size:21px;text-decoration:none;min-height:44px}
+  .brand .car-badge{width:44px;height:44px;display:grid;place-items:center;background:var(--coral);border:3px solid var(--ink);border-radius:14px;box-shadow:0 4px 0 var(--ink);font-size:19px;color:#fff;rotate:-4deg}
+  .navlinks{display:flex;gap:6px;align-items:center}
+  .navlinks a{text-decoration:none;font-weight:900;font-size:14.5px;padding:10px 14px;border-radius:999px;border:3px solid transparent}
+  .navlinks a:hover{background:#fff;border-color:var(--ink)}
+  .navlinks a.gh{background:var(--ink);color:#fff;border-color:var(--ink);box-shadow:0 4px 0 rgba(23,35,59,.35)}
+  .hero{position:relative;z-index:2;display:grid;grid-template-columns:.82fr 1.35fr;gap:34px;align-items:center;padding:26px 0 58px}
+  .hello{display:inline-flex;align-items:center;gap:9px;background:#fff;border:3px solid var(--ink);border-radius:999px;padding:7px 15px 7px 9px;font-weight:900;font-size:13.5px;box-shadow:0 4px 0 var(--ink);rotate:-1.5deg}
+  .hello i{width:11px;height:11px;border-radius:50%;background:#22c55e;border:2px solid var(--ink);display:block}
+  h1{font-family:Fredoka,sans-serif;font-weight:700;font-size:clamp(46px,5.6vw,76px);line-height:.98;letter-spacing:-.01em;margin:20px 0 6px}
+  h1 .name{color:var(--coral-dark);position:relative;white-space:nowrap}
+  h1 .name svg{position:absolute;left:0;right:0;bottom:-10px;width:100%;height:12px}
+  .role{font-family:Fredoka,sans-serif;font-weight:600;font-size:clamp(20px,2.2vw,27px);margin:18px 0 0}
+  .role b{background:var(--yellow);padding:1px 10px;border:3px solid var(--ink);border-radius:10px;display:inline-block;rotate:-1deg}
+  .lede{font-size:17.5px;line-height:1.62;color:#33465f;font-weight:700;margin:18px 0 0;max-width:44ch}
+  .cta{display:flex;flex-wrap:wrap;gap:13px;margin-top:26px}
+  .btn{display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-family:Fredoka,sans-serif;font-weight:600;font-size:16.5px;padding:13px 22px;border:3px solid var(--ink);border-radius:16px;box-shadow:var(--shadow);transition:translate .12s,box-shadow .12s;min-height:52px}
+  .btn:hover{translate:0 3px;box-shadow:0 3px 0 var(--ink)}
+  .btn.primary{background:var(--coral);color:#fff}
+  .btn.ghost{background:#fff}
+  .hint{margin-top:20px;font-size:13.5px;font-weight:900;color:#3d5875;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  kbd{font-family:inherit;background:#fff;border:2px solid var(--ink);border-bottom-width:4px;border-radius:7px;padding:1px 8px;font-size:12.5px}
+  /* ---------- game ---------- */
+  .game-shell{position:relative}
+  .game-frame{position:relative;border:4px solid var(--ink);border-radius:28px;overflow:hidden;box-shadow:0 10px 0 var(--ink),0 30px 60px rgba(23,35,59,.22);background:#a7f3d0;rotate:.4deg}
+  canvas{display:block;width:100%;aspect-ratio:1000/660;touch-action:none;cursor:pointer;outline:none}
+  canvas:focus-visible{box-shadow:inset 0 0 0 4px var(--yellow)}
+  .hud{position:absolute;top:14px;left:14px;right:14px;display:flex;justify-content:space-between;gap:10px;pointer-events:none;z-index:2}
+  .pill{display:inline-flex;align-items:center;gap:8px;background:#fff;border:3px solid var(--ink);border-radius:999px;padding:6px 14px;font-family:Fredoka,sans-serif;font-weight:600;font-size:14.5px;box-shadow:0 4px 0 var(--ink)}
+  .pill .coin{width:17px;height:17px;border-radius:50%;background:var(--yellow);border:2.5px solid var(--ink);display:grid;place-items:center;font-size:9px;font-weight:700}
+  .zone-toast{position:absolute;left:50%;bottom:16px;translate:-50% 140%;opacity:0;z-index:2;background:var(--ink);color:#fff;border-radius:16px;padding:11px 18px;font-weight:900;font-size:14.5px;white-space:nowrap;max-width:92%;overflow:hidden;text-overflow:ellipsis;transition:translate .35s cubic-bezier(.2,1.4,.4,1),opacity .2s;pointer-events:none}
+  .zone-toast.show{translate:-50% 0;opacity:1}
+  .zone-toast span{color:var(--yellow)}
+  .pad{position:absolute;right:14px;bottom:14px;z-index:3;display:none;grid-template-columns:46px 46px 46px;grid-template-rows:46px 46px;gap:5px}
+  .pad button{border:3px solid var(--ink);background:rgba(255,255,255,.94);border-radius:14px;font-size:17px;font-weight:900;color:var(--ink);box-shadow:0 4px 0 var(--ink);touch-action:none;user-select:none;-webkit-user-select:none;padding:0}
+  .pad button:active{background:var(--yellow);translate:0 3px;box-shadow:0 1px 0 var(--ink)}
+  .pad .up{grid-column:2}.pad .left{grid-column:1;grid-row:2}.pad .down{grid-column:2;grid-row:2}.pad .right{grid-column:3;grid-row:2}
+  .game-caption{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:16px;font-size:13.5px;font-weight:900;color:#3d5875;padding-inline:6px}
+  .game-caption button{font:inherit;font-weight:900;background:none;border:none;color:var(--coral-dark);cursor:pointer;padding:6px 4px;text-decoration:underline;text-underline-offset:3px}
+  /* ---------- marquee ---------- */
+  .marquee-outer{overflow:hidden;padding:14px 0 10px;margin-top:-16px;position:relative;z-index:4}
+  .marquee{background:var(--ink);color:#fff;overflow:hidden;padding:13px 0;rotate:-1deg;width:104%;margin-left:-2%}
+  .marquee-track{display:flex;gap:0;width:max-content;animation:scroll 26s linear infinite;font-family:Fredoka,sans-serif;font-weight:600;font-size:16px;letter-spacing:.04em}
+  .marquee-track span{padding:0 18px;white-space:nowrap}
+  .marquee-track em{font-style:normal;color:var(--yellow)}
+  @keyframes scroll{to{translate:-50% 0}}
+  /* ---------- sections ---------- */
+  section{padding:84px 0 10px}
+  .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:34px}
+  .sign{display:inline-block;font-family:Fredoka,sans-serif;font-weight:600;font-size:13.5px;letter-spacing:.08em;text-transform:uppercase;background:var(--teal);color:#fff;border:3px solid var(--ink);border-radius:10px;padding:5px 13px;box-shadow:0 4px 0 var(--ink);rotate:-1.5deg}
+  .sign.coral{background:var(--coral)} .sign.violet{background:var(--violet)}
+  h2{font-family:Fredoka,sans-serif;font-weight:700;font-size:clamp(34px,4.4vw,54px);line-height:1.05;margin:16px 0 0}
+  .sec-head p{max-width:38ch;color:var(--muted);font-weight:700;line-height:1.6;margin:0;font-size:16px}
+  /* project */
+  .project{display:grid;grid-template-columns:1.15fr .85fr;border:4px solid var(--ink);border-radius:30px;overflow:hidden;box-shadow:0 10px 0 var(--ink);background:#fff}
+  .app{background:linear-gradient(160deg,#065f46,#052e22);padding:30px;position:relative;overflow:hidden}
+  .app::after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:rgba(250,204,21,.32);right:-90px;top:-90px}
+  .window{position:relative;z-index:1;background:#f4f7ff;border:3px solid var(--ink);border-radius:18px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.35);rotate:-1deg}
+  .win-bar{display:flex;align-items:center;gap:7px;background:#fff;border-bottom:3px solid var(--ink);padding:11px 14px}
+  .win-bar i{width:12px;height:12px;border-radius:50%;border:2px solid var(--ink);display:block}
+  .win-bar b{margin-left:8px;font-family:Fredoka,sans-serif;font-size:14.5px}
+  .win-bar .offline{margin-left:auto;font-size:11px;font-weight:900;background:#dcfce7;border:2px solid var(--ink);border-radius:999px;padding:2px 10px}
+  .win-body{display:grid;grid-template-columns:118px 1fr;min-height:252px}
+  .side{background:#d1fae5;border-right:3px solid var(--ink);padding:16px 12px;display:flex;flex-direction:column;gap:8px}
+  .side span{font-size:12px;font-weight:900;padding:8px 10px;border-radius:9px;color:#46587a}
+  .side span.on{background:var(--violet);color:#fff;border:2px solid var(--ink)}
+  .main-pane{padding:18px}
+  .main-pane h4{margin:0 0 4px;font-family:Fredoka,sans-serif;font-size:19px}
+  .main-pane small{color:var(--muted);font-weight:800}
+  .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+  .tile{border:2.5px solid var(--ink);border-radius:13px;padding:12px;background:#fff}
+  .tile i{display:block;width:26px;height:26px;border-radius:8px;border:2px solid var(--ink);margin-bottom:8px}
+  .tile b{font-size:12.5px;display:block;line-height:1.25}
+  .bars{margin-top:14px;background:#fff;border:2.5px solid var(--ink);border-radius:13px;padding:14px;display:flex;align-items:flex-end;gap:8px;height:92px}
+  .bars i{flex:1;border:2px solid var(--ink);border-radius:6px 6px 3px 3px;display:block}
+  .project-info{padding:38px 36px;display:flex;flex-direction:column}
+  .project-info .tag{align-self:flex-start;font-size:12px;font-weight:900;letter-spacing:.07em;text-transform:uppercase;background:var(--yellow);border:2.5px solid var(--ink);border-radius:999px;padding:4px 12px}
+  .project-info h3{font-family:Fredoka,sans-serif;font-size:38px;margin:16px 0 2px;line-height:1}
+  .project-info .repo{font-weight:900;color:var(--muted);font-size:14px}
+  .project-info p{color:#3d4c63;font-weight:700;line-height:1.68;font-size:16px;margin:16px 0 0}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+  .chips span{font-size:13px;font-weight:900;border:2.5px solid var(--ink);border-radius:999px;padding:5px 13px;background:var(--sky2)}
+  .project-info .btn{align-self:flex-start;margin-top:auto;padding-top:13px}
+  .project-info .spacer{height:26px}
+  /* stack road */
+  .road-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .stop{border:4px solid var(--ink);border-radius:24px;padding:24px 22px 26px;box-shadow:0 7px 0 var(--ink);position:relative;transition:translate .15s}
+  .stop:hover{translate:0 -5px}
+  .stop:nth-child(1){background:#fef3c7;rotate:-.7deg}
+  .stop:nth-child(2){background:#fef9c3;rotate:.6deg}
+  .stop:nth-child(3){background:#d1fae5;rotate:-.5deg}
+  .stop:nth-child(4){background:#d1fae5;rotate:.7deg}
+  .stop .num{position:absolute;top:-15px;right:18px;width:38px;height:38px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:Fredoka,sans-serif;font-weight:700;border:3px solid #fff}
+  .stop .icon{width:54px;height:54px;border:3px solid var(--ink);border-radius:16px;background:#fff;display:grid;place-items:center;margin-bottom:16px}
+  .stop h3{font-family:Fredoka,sans-serif;font-size:21px;margin:0 0 7px}
+  .stop p{margin:0;color:#43536c;font-weight:700;line-height:1.58;font-size:14.5px}
+  .stop .tools{margin-top:15px;font-weight:900;font-size:13px;line-height:1.9}
+  /* about / contact */
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:stretch}
+  .card{border:4px solid var(--ink);border-radius:28px;box-shadow:0 8px 0 var(--ink);padding:36px}
+  .card.about{background:#fff}
+  .card.about h3,.card.contact h3{font-family:Fredoka,sans-serif;font-size:30px;margin:0 0 14px;line-height:1.15}
+  .card p{color:#3d4c63;font-weight:700;line-height:1.7;font-size:16px;margin:0 0 14px}
+  .facts{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}
+  .facts span{font-size:13.5px;font-weight:900;background:var(--sky2);border:2.5px solid var(--ink);border-radius:12px;padding:7px 13px}
+  .card.contact{background:linear-gradient(150deg,#065f46,#0f766e);color:#fff;position:relative;overflow:hidden}
+  .card.contact p{color:#d1fae5}
+  .card.contact .btn{background:#fff;color:var(--ink);margin-top:8px}
+  .card.contact .big-car{position:absolute;right:8px;bottom:-6px;font-size:104px;line-height:1;opacity:.22;rotate:-6deg;font-family:Fredoka,sans-serif;font-weight:700}
+  .handle{display:inline-block;background:var(--ink);color:var(--yellow);font-weight:900;border-radius:12px;padding:8px 15px;margin-bottom:18px;font-size:15px}
+  footer{margin-top:90px;background:var(--ink);color:#a7f3d0;padding:34px 0 44px}
+  .foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center;font-weight:800;font-size:14px}
+  .foot b{color:#fff;font-family:Fredoka,sans-serif;font-size:17px}
+  .foot a{color:var(--yellow);font-weight:900;padding:8px 2px;display:inline-block}
+  @media (max-width:980px){
+    .hero{grid-template-columns:1fr;padding-top:18px;gap:30px}
+    .project{grid-template-columns:1fr}
+    .road-grid{grid-template-columns:1fr 1fr}
+    .about-grid{grid-template-columns:1fr}
+    .lede{max-width:56ch}
+  }
+  @media (max-width:620px){
+    .wrap{width:calc(100% - 28px)}
+    .navlinks a:not(.gh){display:none}
+    .pad{display:grid}
+    .hint .keys{display:none}
+    section{padding-top:62px}
+    .road-grid{grid-template-columns:1fr}
+    .app{padding:18px}
+    .win-body{grid-template-columns:88px 1fr}
+    .tiles{grid-template-columns:1fr 1fr}
+    .tile:last-child{display:none}
+    .project-info,.card{padding:28px 24px}
+    .zone-toast{bottom:112px;font-size:13px}
+    .c2{display:none}
+    .sun{width:104px;height:104px;top:-52px;right:-18px}
+    .pill{font-size:12.5px;padding:5px 11px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .cloud,.marquee-track{animation:none}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+
+<header class="sky">
+  <div class="sun" aria-hidden="true"></div>
+  <div class="cloud c1" aria-hidden="true"></div>
+  <div class="cloud c2" aria-hidden="true"></div>
+  <div class="wrap">
+    <nav aria-label="Portfolio">
+      <a class="brand" href="#top"><span class="car-badge" aria-hidden="true">W</span> Waqas&nbsp;Mahsood</a>
+      <div class="navlinks">
+        <a href="#project">Project</a>
+        <a href="#stack">Tech stack</a>
+        <a href="#about">About</a>
+        <a href="index.html">Main portfolio</a>
+        <a class="gh" href="https://github.com/waqasKhan0125" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </nav>
+
+    <div class="hero" id="top">
+      <div>
+        <span class="hello"><i></i> Hy! Welcome to my little world</span>
+        <h1>I'm <span class="name">Waqas<svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9 Q 50 2 100 7 T 197 5" fill="none" stroke="#facc15" stroke-width="6" stroke-linecap="round"/></svg></span></h1>
+        <p class="role">Software Engineer · <b>Pakistan</b></p>
+        <p class="lede">A software engineer from Pakistan who likes practical products — from a full offline school management system to playful interfaces like this one. Take the car for a spin and explore.</p>
+        <div class="cta">
+          <a class="btn primary" href="#project">See my project ↓</a>
+          <a class="btn ghost" href="https://github.com/waqasKhan0125" target="_blank" rel="noopener">GitHub profile</a>
+        </div>
+        <p class="hint"><span class="keys">Click the world, then drive with <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or arrow keys.</span><span>Collect the gold coins!</span></p>
+      </div>
+
+      <div class="game-shell">
+        <div class="game-frame">
+          <div class="hud">
+            <span class="pill"><span class="coin">★</span> <span id="score">0</span> coins</span>
+            <span class="pill" id="place">Waqas World</span>
+          </div>
+          <canvas id="world" width="1000" height="660" tabindex="0" role="img" aria-label="Playable cartoon island. Drive the red car with W A S D or arrow keys to visit the About house, SchoolFlow project building, tech stack garage and GitHub tower, and collect gold coins."></canvas>
+          <div class="zone-toast" id="toast" aria-live="polite"></div>
+          <div class="pad" aria-label="Driving controls">
+            <button class="up" data-key="up" aria-label="Drive up">▲</button>
+            <button class="left" data-key="left" aria-label="Drive left">◀</button>
+            <button class="down" data-key="down" aria-label="Drive down">▼</button>
+            <button class="right" data-key="right" aria-label="Drive right">▶</button>
+          </div>
+        </div>
+        <div class="game-caption">
+          <span>4 stops: About · SchoolFlow · Tech Stack · GitHub</span>
+          <button type="button" id="reset">Reset car</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="marquee-outer"><div class="marquee" aria-hidden="true"><div class="marquee-track" id="marquee"></div></div></div>
+
+<main class="wrap">
+  <section id="project">
+    <div class="sec-head">
+      <div><span class="sign coral">Featured project</span><h2>Built, not just<br>designed.</h2></div>
+      <p>One complete product, end to end — interface, backend, database and desktop app.</p>
+    </div>
+
+    <article class="project">
+      <div class="app" aria-hidden="true">
+        <div class="window">
+          <div class="win-bar"><i style="background:#ff6b5e"></i><i style="background:#facc15"></i><i style="background:#58c98b"></i><b>SchoolFlow</b><span class="offline">● Works offline</span></div>
+          <div class="win-body">
+            <div class="side"><span class="on">Dashboard</span><span>School</span><span>Records</span><span>Settings</span></div>
+            <div class="main-pane">
+              <h4>School management</h4><small>Desktop app · local database</small>
+              <div class="tiles">
+                <div class="tile"><i style="background:#059669"></i><b>Next.js interface</b></div>
+                <div class="tile"><i style="background:#ff6b5e"></i><b>NestJS backend</b></div>
+                <div class="tile"><i style="background:#0f766e"></i><b>SQLite data</b></div>
+              </div>
+              <div class="bars">
+                <i style="height:38%;background:#a7f3d0"></i><i style="height:62%;background:#facc15"></i><i style="height:46%;background:#58c98b"></i><i style="height:82%;background:#059669"></i><i style="height:58%;background:#ff6b5e"></i><i style="height:95%;background:#0f766e"></i><i style="height:70%;background:#facc15"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="project-info">
+        <span class="tag">Desktop application</span>
+        <h3>SchoolFlow</h3>
+        <div class="repo">School-Management-System · on GitHub</div>
+        <p>An offline school management system that runs as a desktop app — no internet connection needed for a school to keep its work running. A modern web interface on top, a structured backend underneath, and a local database that keeps everything on the machine.</p>
+        <div class="chips"><span>Next.js</span><span>React</span><span>TypeScript</span><span>NestJS</span><span>SQLite</span><span>Prisma</span><span>Electron</span></div>
+        <div class="spacer"></div>
+        <a class="btn primary" href="https://github.com/waqasKhan0125" target="_blank" rel="noopener">Find it on my GitHub ↗</a>
+      </div>
+    </article>
+  </section>
+
+  <section id="stack">
+    <div class="sec-head">
+      <div><span class="sign">Tech stack</span><h2>Four stops<br>on the road.</h2></div>
+      <p>The tools behind SchoolFlow — every layer of an application, from the screen to the database.</p>
+    </div>
+    <div class="road-grid">
+      <article class="stop"><span class="num">1</span>
+        <div class="icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#e04d42" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M3 8h18M8 21h8M12 17v4"/></svg></div>
+        <h3>Interface</h3><p>Fast, clean screens people can actually use every day, built with typed components.</p>
+        <div class="tools">Next.js · React<br>TypeScript</div>
+      </article>
+      <article class="stop"><span class="num">2</span>
+        <div class="icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#b8860b" stroke-width="2.2" stroke-linecap="round"><rect x="4" y="4" width="16" height="7" rx="2"/><rect x="4" y="13" width="16" height="7" rx="2"/><path d="M8 7.5h.01M8 16.5h.01"/></svg></div>
+        <h3>Backend</h3><p>Organised server logic with a proper structure, so the app stays easy to grow.</p>
+        <div class="tools">NestJS<br>REST APIs</div>
+      </article>
+      <article class="stop"><span class="num">3</span>
+        <div class="icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0b8a7d" stroke-width="2.2" stroke-linecap="round"><ellipse cx="12" cy="5.5" rx="7.5" ry="3"/><path d="M4.5 5.5v13c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-13M4.5 12c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3"/></svg></div>
+        <h3>Data</h3><p>A local database that keeps working offline, with type-safe access to every record.</p>
+        <div class="tools">SQLite<br>Prisma</div>
+      </article>
+      <article class="stop"><span class="num">4</span>
+        <div class="icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12L4 7.5M12 12v9"/></svg></div>
+        <h3>Desktop</h3><p>Packaging the whole thing as a real desktop application a school can just install.</p>
+        <div class="tools">Electron<br>Offline-first</div>
+      </article>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="sec-head">
+      <div><span class="sign violet">About me</span><h2>Pathan, building<br>one project at a time.</h2></div>
+    </div>
+    <div class="about-grid">
+      <div class="card about">
+        <h3>Software that solves a real problem</h3>
+        <p>I'm Waqas Mahsood, a software engineer from Pakistan. Instead of collecting half-finished tutorials, I built a complete product: a school management system that works fully offline, because that's what a real school actually needs.</p>
+        <p>This portfolio is the next stop — a small playable world instead of a plain page, because software should be useful <em>and</em> fun to touch.</p>
+        <div class="facts"><span>Software Engineer · Pakistan</span><span>Full-stack TypeScript</span><span>Offline-first apps</span><span>Desktop with Electron</span><span>Creative interfaces</span></div>
+      </div>
+      <div class="card contact">
+        <h3>Let's build the<br>next stop together</h3>
+        <p>Reach me on email, LinkedIn, WhatsApp or GitHub — I’m based in Pakistan.</p>
+        <div><span class="handle">muhammadwaqasmahsood@gmail.com</span></div>
+        <a class="btn" href="mailto:muhammadwaqasmahsood@gmail.com">Email me</a>
+        <a class="btn" href="https://www.linkedin.com/in/muhammad-waqas-a47bb5448" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a class="btn" href="https://wa.me/923329247214" target="_blank" rel="noopener">WhatsApp · 0332 9247214</a>
+        <a class="btn" href="https://github.com/waqasKhan0125" target="_blank" rel="noopener">GitHub ↗</a>
+        <div class="big-car" aria-hidden="true">W!</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div><b>Waqas Mahsood</b> &nbsp;·&nbsp; Software Engineer · Pakistan</div>
+    <div>Drive safely · <a href="https://github.com/waqasKhan0125" target="_blank" rel="noopener">GitHub</a> · <a href="index.html">Main portfolio</a> · <a href="#top">Back to the car ↑</a></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  /* marquee */
+  var words=["NEXT.JS","REACT","TYPESCRIPT","NESTJS","SQLITE","PRISMA","ELECTRON","OFFLINE-FIRST"];
+  var track=document.getElementById("marquee"), html="";
+  for(var r=0;r<2;r++) words.forEach(function(w){ html+="<span>"+w+" <em>★</em></span>"; });
+  track.innerHTML=html;
+
+  /* ================= playable world ================= */
+  var cv=document.getElementById("world"), ctx=cv.getContext("2d");
+  var W=1000,H=660, INK="#052e22";
+  var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function fit(){
+    var dpr=Math.min(window.devicePixelRatio||1,2);
+    var w=cv.clientWidth||W;
+    cv.width=Math.round(w*dpr); cv.height=Math.round(w*H/W*dpr);
+    ctx.setTransform(cv.width/W,0,0,cv.width/W,0,0);
+  }
+  window.addEventListener("resize",fit);
+
+  var car={x:500,y:520,a:-Math.PI/2,vx:0,vy:0};
+  var keys={}, score=0, t=0, currentZone=null;
+  var scoreEl=document.getElementById("score"), placeEl=document.getElementById("place"), toast=document.getElementById("toast");
+
+  var zones=[
+    {x:205,y:250,r:95,name:"About House",msg:"<span>About House</span> — Waqas Mahsood, software engineer from Pakistan"},
+    {x:500,y:165,r:100,name:"SchoolFlow",msg:"<span>SchoolFlow</span> — offline school management system"},
+    {x:800,y:250,r:95,name:"Tech Garage",msg:"<span>Tech Garage</span> — Next.js · NestJS · SQLite · Electron"},
+    {x:800,y:470,r:90,name:"GitHub Tower",msg:"<span>GitHub Tower</span> — github.com/waqasKhan0125"}
+  ];
+  var coinSpots=[[330,470],[500,420],[670,470],[330,330],[670,330],[500,280],[215,420],[500,560],[390,205],[615,205]];
+  var coins=coinSpots.map(function(p,i){return{x:p[0],y:p[1],got:false,ph:i*.7};});
+  var sparkles=[];
+
+  var trees=[[120,330,1],[165,180,.85],[300,140,.9],[700,130,.8],[890,350,1],[875,160,.85],[120,470,.9],[640,555,.85],[355,565,.8],[905,520,.8],[85,240,.75],[730,420,.7]];
+  var flowers=[];
+  (function(){var seed=7;function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647;}
+    for(var i=0;i<70;i++){var x=90+rnd()*820,y=130+rnd()*460;
+      if(Math.abs(x-500)/430+Math.abs(y-350)/265<.94) flowers.push([x,y,["#ff8fab","#facc15","#ffffff","#b8a9ff"][i%4]]);}})();
+
+  function poly(pts,fill,stroke,lw){
+    ctx.beginPath();ctx.moveTo(pts[0][0],pts[0][1]);
+    for(var i=1;i<pts.length;i++)ctx.lineTo(pts[i][0],pts[i][1]);
+    ctx.closePath();if(fill){ctx.fillStyle=fill;ctx.fill();}
+    if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=lw||3;ctx.lineJoin="round";ctx.stroke();}
+  }
+  function rr(x,y,w,h,r,fill,stroke,lw){
+    ctx.beginPath();ctx.roundRect(x,y,w,h,r);
+    if(fill){ctx.fillStyle=fill;ctx.fill();}
+    if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=lw||3;ctx.stroke();}
+  }
+  function circle(x,y,r,fill,stroke,lw){
+    ctx.beginPath();ctx.arc(x,y,r,0,7);
+    if(fill){ctx.fillStyle=fill;ctx.fill();}
+    if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=lw||3;ctx.stroke();}
+  }
+  function label(x,y,text,bg){
+    ctx.font="600 17px Fredoka, sans-serif";
+    var w=ctx.measureText(text).width+26;
+    ctx.strokeStyle=INK;ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(x,y+16);ctx.lineTo(x,y+34);ctx.stroke();
+    rr(x-w/2,y-17,w,34,11,bg||"#fff",INK,3);
+    ctx.fillStyle=INK;ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(text,x,y+1);
+  }
+
+  /* isometric-ish building: front + side + roof */
+  function building(x,y,w,h,d,front,side,roof){
+    var dx=d,dy=-d*.55;
+    poly([[x+w/2,y],[x+w/2+dx,y+dy],[x+w/2+dx,y-h+dy],[x+w/2,y-h]],side,INK,3.5);
+    rr(x-w/2,y-h,w,h,4,front,INK,3.5);
+    poly([[x-w/2-7,y-h],[x-w/2-7+dx,y-h+dy],[x+w/2+7+dx,y-h+dy],[x+w/2+7,y-h]],roof,INK,3.5);
+    return {dx:dx,dy:dy};
+  }
+  function win(x,y,w,h,c){ rr(x,y,w,h,5,c||"#a7f3d0",INK,3);
+    ctx.strokeStyle="rgba(255,255,255,.85)";ctx.lineWidth=3;ctx.beginPath();
+    ctx.moveTo(x+5,y+h-5);ctx.lineTo(x+w*.55,y+5);ctx.stroke(); }
+  function tree(x,y,s,ph){
+    var sway=reduced?0:Math.sin(t*1.4+ph)*2.2;
+    ctx.fillStyle="rgba(23,35,59,.16)";ctx.beginPath();ctx.ellipse(x+6,y+4,26*s,8*s,0,0,7);ctx.fill();
+    rr(x-5*s,y-34*s,10*s,36*s,4,"#8a5a36",INK,3);
+    circle(x+sway,y-58*s,30*s,"#2fae6e",INK,3.5);
+    circle(x-22*s+sway,y-40*s,20*s,"#3cc47e",INK,3.5);
+    circle(x+22*s+sway,y-42*s,21*s,"#27a165",INK,3.5);
+    circle(x-8*s+sway,y-66*s,5*s,"#7fe3ab");
+    circle(x+14*s+sway,y-50*s,4*s,"#facc15");
+  }
+  function cloud(x,y,s){
+    ctx.save();ctx.translate(x,y);ctx.scale(s,s);
+    circle(0,0,24,"#fff");circle(26,4,18,"#fff");circle(-27,5,17,"#fff");
+    rr(-42,-2,86,18,9,"#fff");ctx.restore();
+  }
+
+  function drawWorld(){
+    /* sky + sea */
+    var g=ctx.createLinearGradient(0,0,0,H);
+    g.addColorStop(0,"#6ee7b7");g.addColorStop(.55,"#a7f3d0");g.addColorStop(1,"#14b8a6");
+    ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+    circle(902,64,40,"#facc15",INK,4);
+    var drift=reduced?0:(t*9)%1150;
+    cloud(((130+drift)%1150)-75,62,1); cloud(((560+drift*.6)%1150)-75,42,.75); cloud(((840+drift*.8)%1150)-75,110,.6);
+    /* sea ripples */
+    ctx.strokeStyle="rgba(255,255,255,.65)";ctx.lineWidth=3;ctx.lineCap="round";
+    [[70,600],[180,630],[830,620],[930,575],[60,150],[945,180],[500,638]].forEach(function(p,i){
+      var o=reduced?0:Math.sin(t*1.6+i*1.7)*5;
+      ctx.beginPath();ctx.moveTo(p[0]-22+o,p[1]);ctx.quadraticCurveTo(p[0]-11+o,p[1]-7,p[0]+o,p[1]);
+      ctx.quadraticCurveTo(p[0]+11+o,p[1]+7,p[0]+22+o,p[1]);ctx.stroke();});
+
+    /* island: sand, cliff, grass */
+    var top=[[500,78],[940,320],[500,600],[60,320]];
+    poly([[500,640],[940,360],[940,320],[500,600],[60,320],[60,360]],"#e8b26a",INK,4);
+    poly(top.map(function(p){return[p[0]+(p[0]-500)*.035,p[1]+(p[1]-339)*.05+6];}),"#ffe0a3",INK,4);
+    poly(top,"#58c98b",INK,4);
+    /* grass patches */
+    ctx.fillStyle="rgba(255,255,255,.13)";
+    [[300,240,120,34],[700,470,140,38],[560,180,100,28],[230,480,110,30]].forEach(function(p){
+      ctx.beginPath();ctx.ellipse(p[0],p[1],p[2],p[3],-.2,0,7);ctx.fill();});
+    flowers.forEach(function(f){circle(f[0],f[1],3.4,f[2]);circle(f[0],f[1],1.4,"#ffb703");});
+
+    /* pond */
+    ctx.beginPath();ctx.ellipse(180,520,66,24,-.15,0,7);ctx.fillStyle="#14b8a6";ctx.fill();
+    ctx.strokeStyle=INK;ctx.lineWidth=3.5;ctx.stroke();
+    ctx.strokeStyle="rgba(255,255,255,.8)";ctx.lineWidth=3;
+    ctx.beginPath();ctx.moveTo(145,515);ctx.quadraticCurveTo(165,507,185,515);ctx.stroke();
+
+    /* road loop */
+    function roadPath(){
+      ctx.beginPath();
+      ctx.moveTo(215,420);ctx.quadraticCurveTo(215,300,330,272);
+      ctx.quadraticCurveTo(500,232,670,272);ctx.quadraticCurveTo(800,300,800,400);
+      ctx.quadraticCurveTo(800,505,660,535);ctx.quadraticCurveTo(500,568,340,535);
+      ctx.quadraticCurveTo(215,508,215,420);ctx.closePath();
+    }
+    ctx.lineJoin="round";
+    roadPath();ctx.strokeStyle=INK;ctx.lineWidth=56;ctx.stroke();
+    roadPath();ctx.strokeStyle="#5b6b82";ctx.lineWidth=48;ctx.stroke();
+    roadPath();ctx.strokeStyle="#67788f";ctx.lineWidth=40;ctx.stroke();
+    ctx.setLineDash([20,18]);roadPath();ctx.strokeStyle="#fff";ctx.lineWidth=4;ctx.stroke();ctx.setLineDash([]);
+    /* driveways */
+    ctx.strokeStyle="#e9d8b4";ctx.lineWidth=20;ctx.lineCap="round";
+    [[500,238,500,205],[250,300,225,272],[762,298,785,272],[800,430,800,452]].forEach(function(p){
+      ctx.beginPath();ctx.moveTo(p[0],p[1]);ctx.lineTo(p[2],p[3]);ctx.stroke();});
+    /* start pad */
+    ctx.beginPath();ctx.ellipse(500,548,52,17,0,0,7);ctx.fillStyle="#facc15";ctx.fill();
+    ctx.strokeStyle=INK;ctx.lineWidth=3.5;ctx.stroke();
+    ctx.fillStyle=INK;ctx.font="700 14px Fredoka, sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";
+    ctx.fillText("START",500,549);
+
+    /* ---- buildings (back to front) ---- */
+    /* SchoolFlow school */
+    (function(){
+      var x=500,y=212;
+      ctx.fillStyle="rgba(23,35,59,.16)";ctx.beginPath();ctx.ellipse(x+16,y+6,105,15,0,0,7);ctx.fill();
+      building(x,y,158,92,34,"#fff3d6","#f2d492","#ff6b5e");
+      /* clock tower */
+      building(x,y-88,46,58,16,"#ffffff","#dbe6f5","#059669");
+      poly([[x-30,y-146],[x+16,y-146-9],[x+8,y-186]],"#047857",INK,3.5);
+      poly([[x-30,y-146],[x+30,y-146],[x+8,y-186]],"#059669",INK,3.5);
+      ctx.strokeStyle=INK;ctx.lineWidth=3.5;ctx.beginPath();ctx.moveTo(x+8,y-186);ctx.lineTo(x+8,y-208);ctx.stroke();
+      var wv=reduced?0:Math.sin(t*5)*3;
+      poly([[x+8,y-208],[x+40,y-201+wv],[x+8,y-192]],"#facc15",INK,3);
+      circle(x,y-122,15,"#fff",INK,3.5);
+      ctx.strokeStyle=INK;ctx.lineWidth=3;ctx.lineCap="round";
+      ctx.beginPath();ctx.moveTo(x,y-122);ctx.lineTo(x,y-132);ctx.moveTo(x,y-122);ctx.lineTo(x+8,y-118);ctx.stroke();
+      win(x-66,y-74,26,30);win(x+40,y-74,26,30);win(x-66,y-36,26,24);win(x+40,y-36,26,24);
+      rr(x-17,y-52,34,52,14,"#059669",INK,3.5);
+      circle(x+9,y-26,3.5,"#facc15",INK,2);
+    })();
+
+    /* About house */
+    (function(){
+      var x=205,y=272;
+      ctx.fillStyle="rgba(23,35,59,.16)";ctx.beginPath();ctx.ellipse(x+12,y+6,80,13,0,0,7);ctx.fill();
+      building(x,y,112,76,28,"#ffffff","#dbe6f5","#0f766e");
+      poly([[x-66,y-76],[x+66,y-76],[x+10,y-128]],"#0f766e",INK,3.5);
+      poly([[x+66,y-76],[x+94,y-91],[x+10,y-128]],"#0b8a7d",INK,3.5);
+      rr(x+34,y-122,17,30,3,"#ff8a7a",INK,3);
+      if(!reduced){for(var i=0;i<3;i++){var p=((t*.35+i/3)%1);
+        circle(x+42+Math.sin(p*7)*6,y-130-p*42,5+p*8,"rgba(255,255,255,"+(0.85-p*.8)+")");}}
+      circle(x+4,y-92,12,"#facc15",INK,3.5);
+      win(x-46,y-58,24,26);win(x+24,y-58,24,26);
+      rr(x-14,y-46,28,46,12,"#ff6b5e",INK,3.5);circle(x+7,y-23,3,"#facc15",INK,2);
+    })();
+
+    /* Tech garage */
+    (function(){
+      var x=800,y=272;
+      ctx.fillStyle="rgba(23,35,59,.16)";ctx.beginPath();ctx.ellipse(x+12,y+6,86,13,0,0,7);ctx.fill();
+      building(x,y,124,80,30,"#d1fae5","#c3baf5","#052e22");
+      rr(x-44,y-62,88,62,8,"#3d4c63",INK,3.5);
+      ctx.strokeStyle="#7d90ad";ctx.lineWidth=3;
+      for(var i=1;i<5;i++){ctx.beginPath();ctx.moveTo(x-44,y-62+i*12.4);ctx.lineTo(x+44,y-62+i*12.4);ctx.stroke();}
+      rr(x-52,y-96,104,20,8,"#facc15",INK,3.5);
+      ctx.fillStyle=INK;ctx.font="700 14px Fredoka, sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";
+      ctx.fillText("</>  CODE",x,y-85);
+      /* tyres */
+      circle(x+72,y-8,14,INK);circle(x+72,y-8,7,"#dbe6f5",INK,2.5);
+      circle(x+72,y-32,14,INK);circle(x+72,y-32,7,"#dbe6f5",INK,2.5);
+    })();
+
+    /* GitHub tower */
+    (function(){
+      var x=845,y=505;
+      ctx.fillStyle="rgba(23,35,59,.16)";ctx.beginPath();ctx.ellipse(x+10,y+6,62,12,0,0,7);ctx.fill();
+      building(x,y,82,138,26,"#2b3a67","#1d2a4d","#facc15");
+      for(var r=0;r<3;r++)for(var c=0;c<2;c++)
+        win(x-30+c*36,y-112+r*34,22,20,(r+c)%2?"#facc15":"#a7f3d0");
+      rr(x-13,y-38,26,38,11,"#facc15",INK,3.5);
+      /* cat-ear antenna */
+      ctx.strokeStyle=INK;ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(x+8,y-152);ctx.lineTo(x+8,y-182);ctx.stroke();
+      var blink=reduced?1:(Math.sin(t*3.4)>0?1:.25);
+      ctx.globalAlpha=blink;circle(x+8,y-188,8,"#ff6b5e",INK,3);ctx.globalAlpha=1;
+      circle(x,y-140,17,"#fff",INK,3.5);
+      poly([[x-13,y-148],[x-15,y-162],[x-3,y-154]],INK);
+      poly([[x+13,y-148],[x+15,y-162],[x+3,y-154]],INK);
+      circle(x-6,y-140,2.6,INK);circle(x+6,y-140,2.6,INK);
+      ctx.strokeStyle=INK;ctx.lineWidth=2.4;ctx.beginPath();ctx.arc(x,y-136,5,.2,Math.PI-.2);ctx.stroke();
+    })();
+
+    /* central park */
+    ctx.beginPath();ctx.ellipse(500,405,118,40,0,0,7);ctx.fillStyle="#e9d8b4";ctx.fill();
+    ctx.strokeStyle=INK;ctx.lineWidth=3.5;ctx.stroke();
+    ctx.beginPath();ctx.ellipse(500,405,88,28,0,0,7);ctx.strokeStyle="rgba(23,35,59,.25)";ctx.lineWidth=3;ctx.stroke();
+    ctx.beginPath();ctx.ellipse(500,405,52,19,0,0,7);ctx.fillStyle="#14b8a6";ctx.fill();
+    ctx.strokeStyle=INK;ctx.lineWidth=3.5;ctx.stroke();
+    rr(493,366,14,34,5,"#dbe6f5",INK,3);
+    ctx.beginPath();ctx.ellipse(500,368,24,8,0,0,7);ctx.fillStyle="#14b8a6";ctx.fill();
+    ctx.strokeStyle=INK;ctx.lineWidth=3;ctx.stroke();
+    ctx.strokeStyle="rgba(255,255,255,.95)";ctx.lineWidth=3.5;ctx.lineCap="round";
+    [-26,-12,0,12,26].forEach(function(o,i){
+      var lift=reduced?0:Math.sin(t*4+i)*3;
+      ctx.beginPath();ctx.moveTo(500,362);
+      ctx.quadraticCurveTo(500+o*.6,330+lift-Math.abs(o)*.2,500+o,366+Math.abs(o)*.35);ctx.stroke();});
+    circle(500,356,6,"#fff",INK,2.5);
+    /* benches + lamps */
+    [[408,432],[592,432]].forEach(function(b){
+      rr(b[0]-22,b[1]-8,44,9,4,"#b07a45",INK,3);rr(b[0]-22,b[1]+3,44,7,3,"#8a5a36",INK,3);
+      rr(b[0]-18,b[1]+10,6,9,2,INK);rr(b[0]+12,b[1]+10,6,9,2,INK);});
+    [[382,392],[618,392]].forEach(function(l){
+      ctx.strokeStyle=INK;ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(l[0],l[1]);ctx.lineTo(l[0],l[1]-42);ctx.stroke();
+      circle(l[0],l[1]-50,10,"#fff3b0",INK,3.5);});
+    trees.forEach(function(tr,i){tree(tr[0],tr[1],tr[2],i*1.3);});
+    label(500,86,"SchoolFlow","#facc15");
+    label(205,112,"About");
+    label(800,138,"Tech Stack");
+    label(845,296,"GitHub");
+
+    /* coins */
+    coins.forEach(function(c){
+      if(c.got)return;
+      var bob=reduced?0:Math.sin(t*3+c.ph)*5;
+      var squish=reduced?1:Math.abs(Math.cos(t*2.6+c.ph))*.75+.25;
+      ctx.fillStyle="rgba(23,35,59,.18)";ctx.beginPath();ctx.ellipse(c.x,c.y+14,12,4,0,0,7);ctx.fill();
+      ctx.save();ctx.translate(c.x,c.y-12+bob);ctx.scale(squish,1);
+      circle(0,0,13,"#facc15",INK,3.5);circle(0,0,8.5,"#ffe27a","#d9a400",2.5);
+      ctx.fillStyle="#b8860b";ctx.font="700 12px Fredoka, sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";
+      ctx.fillText("★",0,1);ctx.restore();
+    });
+
+    /* sparkles */
+    sparkles=sparkles.filter(function(s){return s.life>0;});
+    sparkles.forEach(function(s){
+      s.x+=s.vx;s.y+=s.vy;s.vy+=.12;s.life-=.025;
+      ctx.globalAlpha=Math.max(s.life,0);circle(s.x,s.y,4,s.c);ctx.globalAlpha=1;});
+
+    drawCar();
+  }
+
+  function drawCar(){
+    ctx.save();ctx.translate(car.x,car.y);
+    ctx.fillStyle="rgba(23,35,59,.25)";ctx.beginPath();ctx.ellipse(4,10,34,10,0,0,7);ctx.fill();
+    ctx.rotate(car.a);
+    var bounce=reduced?0:Math.abs(Math.sin(t*14))*Math.min(Math.hypot(car.vx,car.vy)/60,1)*1.6;
+    ctx.translate(0,-bounce);
+    /* wheels */
+    [[18,-17],[18,17],[-18,-17],[-18,17]].forEach(function(p){
+      rr(p[0]-9,p[1]-6,18,12,6,INK);circle(p[0],p[1],4,"#dbe6f5");});
+    /* body, nose to +x */
+    rr(-32,-17,66,34,15,"#ff6b5e",INK,4);
+    rr(-32,-17,66,12,8,"#ff8a7a");
+    rr(-16,-14,32,28,10,"#2b3a67",INK,3.5);          /* cabin */
+    rr(2,-11,12,22,6,"#a7f3d0");                      /* windshield */
+    rr(-14,-11,8,22,5,"#5eead4");                     /* rear glass */
+    circle(32,-10,5,"#fff3b0",INK,2.5);circle(32,10,5,"#fff3b0",INK,2.5);
+    rr(-35,-13,6,8,3,"#c62f24",INK,2.5);rr(-35,5,6,8,3,"#c62f24",INK,2.5);
+    ctx.fillStyle="#fff";ctx.font="700 13px Fredoka, sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";
+    ctx.save();ctx.translate(-24,0);ctx.rotate(Math.PI/2);ctx.fillText("W",0,0);ctx.restore();
+    ctx.restore();
+  }
+
+  function step(dt){
+    var ax=0,ay=0,ACC=760;
+    if(keys.left)ax-=1; if(keys.right)ax+=1; if(keys.up)ay-=1; if(keys.down)ay+=1;
+    if(ax&&ay){ax*=.707;ay*=.707;}
+    car.vx+=ax*ACC*dt; car.vy+=ay*ACC*dt;
+    var drag=Math.pow(.0018,dt); car.vx*=drag; car.vy*=drag;
+    var sp=Math.hypot(car.vx,car.vy), MAX=300;
+    if(sp>MAX){car.vx*=MAX/sp;car.vy*=MAX/sp;sp=MAX;}
+    car.x+=car.vx*dt; car.y+=car.vy*dt;
+    /* keep on the island (diamond) */
+    var nx=(car.x-500)/408, ny=(car.y-339)/242, d=Math.abs(nx)+Math.abs(ny);
+    if(d>1){car.x=500+nx/d*408;car.y=339+ny/d*242;car.vx*=.35;car.vy*=.35;}
+    if(sp>24){
+      var target=Math.atan2(car.vy,car.vx), diff=target-car.a;
+      while(diff>Math.PI)diff-=Math.PI*2; while(diff<-Math.PI)diff+=Math.PI*2;
+      car.a+=diff*Math.min(1,dt*10);
+    }
+    coins.forEach(function(c){
+      if(!c.got && Math.hypot(car.x-c.x,car.y-c.y)<38){
+        c.got=true;score++;scoreEl.textContent=score;
+        for(var i=0;i<14;i++){var a=i/14*Math.PI*2;
+          sparkles.push({x:c.x,y:c.y-12,vx:Math.cos(a)*2.6,vy:Math.sin(a)*2.6-1.4,life:1,c:["#facc15","#ff6b5e","#0f766e","#059669"][i%4]});}
+        if(score===coins.length) showToast("<span>All "+coins.length+" coins!</span> You explored the whole world ★");
+        setTimeout(function(){c.got=false;},9000);
+      }});
+    var zone=null;
+    zones.forEach(function(z){ if(Math.hypot(car.x-z.x,car.y-z.y)<z.r) zone=z; });
+    if(zone!==currentZone){
+      currentZone=zone;
+      placeEl.textContent=zone?zone.name:"Waqas World";
+      if(zone) showToast(zone.msg); else toast.classList.remove("show");
+    }
+  }
+  var toastTimer;
+  function showToast(msg){
+    toast.innerHTML=msg;toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){ if(!currentZone) toast.classList.remove("show"); },3400);
+  }
+
+  var last=performance.now(), running=true;
+  function frame(now){
+    var dt=Math.min((now-last)/1000,.05); last=now;
+    if(running){ t+=dt; step(dt); drawWorld(); }
+    requestAnimationFrame(frame);
+  }
+  if("IntersectionObserver" in window)
+    new IntersectionObserver(function(e){running=e[0].isIntersecting;last=performance.now();}).observe(cv);
+
+  var MAP={ArrowUp:"up",ArrowDown:"down",ArrowLeft:"left",ArrowRight:"right",
+           w:"up",s:"down",a:"left",d:"right",W:"up",S:"down",A:"left",D:"right"};
+  cv.addEventListener("keydown",function(e){
+    if(MAP[e.key]){keys[MAP[e.key]]=true;e.preventDefault();}});
+  cv.addEventListener("keyup",function(e){
+    if(MAP[e.key]){keys[MAP[e.key]]=false;e.preventDefault();}});
+  cv.addEventListener("blur",function(){keys={};});
+  cv.addEventListener("pointerdown",function(){cv.focus();});
+
+  document.querySelectorAll(".pad button").forEach(function(b){
+    var k=b.getAttribute("data-key");
+    function on(e){e.preventDefault();keys[k]=true;}
+    function off(){keys[k]=false;}
+    b.addEventListener("pointerdown",on);
+    b.addEventListener("pointerup",off);
+    b.addEventListener("pointerleave",off);
+    b.addEventListener("pointercancel",off);
+    b.addEventListener("contextmenu",function(e){e.preventDefault();});
+  });
+  document.getElementById("reset").addEventListener("click",function(){
+    car={x:500,y:520,a:-Math.PI/2,vx:0,vy:0};currentZone=null;
+    placeEl.textContent="Waqas World";toast.classList.remove("show");cv.focus();
+  });
+
+  fit(); drawWorld(); requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
