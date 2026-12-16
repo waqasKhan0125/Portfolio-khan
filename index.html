@@ -235,7 +235,7 @@
   #scrollRoad .road{position:absolute;left:50%;top:0;bottom:0;width:14px;transform:translateX(-50%);border-radius:99px;background:rgba(2,44,34,.78);border:2px solid rgba(250,204,21,.65);overflow:hidden}
   #scrollRoad .road::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:3px;transform:translateX(-50%);background:repeating-linear-gradient(180deg,#facc15 0 14px,transparent 14px 28px);opacity:.9}
   #scrollRoad .fill{position:absolute;left:0;right:0;top:0;height:0;background:linear-gradient(180deg,rgba(250,204,21,.95),rgba(52,211,153,.85))}
-  #scrollCar{position:absolute;left:50%;top:0;width:34px;height:34px;transform:translate(-50%,-50%);display:grid;place-items:center;font-size:24px;filter:drop-shadow(0 6px 8px rgba(0,0,0,.45));transition:none;z-index:2}
+  #scrollCar{position:absolute;left:50%;top:0;width:36px;height:36px;transform:translate(-50%,-50%) rotate(0deg);display:grid;place-items:center;filter:drop-shadow(0 6px 8px rgba(0,0,0,.45));transition:transform .38s cubic-bezier(.2,1.3,.4,1);z-index:2}
   #scrollRoad .stop{position:absolute;left:50%;width:13px;height:13px;border-radius:50%;background:#fff8e1;border:3px solid #047857;transform:translate(-50%,-50%);pointer-events:auto;cursor:pointer;padding:0;z-index:1}
   #scrollRoad .stop:hover,#scrollRoad .stop.active{background:#facc15;border-color:#022c22;transform:translate(-50%,-50%) scale(1.35)}
   #scrollRoad .stop::after{content:attr(data-label);position:absolute;right:22px;top:50%;transform:translateY(-50%) translateX(6px);background:#022c22;color:#fde68a;font:900 .72rem/1 inherit;padding:6px 10px;border-radius:999px;white-space:nowrap;opacity:0;pointer-events:none;transition:.22s}
@@ -302,7 +302,14 @@
 </head>
 <body>
 <div id="progress"></div>
-<div id="scrollRoad" aria-hidden="false"><div class="road"><div class="fill" id="roadFill"></div></div><div id="scrollCar">🚗</div></div>
+<div id="scrollRoad" aria-hidden="false"><div class="road"><div class="fill" id="roadFill"></div></div><div id="scrollCar" aria-hidden="true"><svg width="30" height="34" viewBox="0 0 36 40" xmlns="http://www.w3.org/2000/svg">
+<rect x="3" y="7" width="7" height="11" rx="3" fill="#17233b"/><rect x="26" y="7" width="7" height="11" rx="3" fill="#17233b"/>
+<rect x="3" y="23" width="7" height="11" rx="3" fill="#17233b"/><rect x="26" y="23" width="7" height="11" rx="3" fill="#17233b"/>
+<rect x="8" y="2" width="20" height="36" rx="9" fill="#ef4444" stroke="#17233b" stroke-width="2.5"/>
+<rect x="11.5" y="9" width="13" height="8" rx="3.5" fill="#052e22"/>
+<rect x="11.5" y="19" width="13" height="9" rx="3.5" fill="#facc15" stroke="#17233b" stroke-width="1.6"/>
+<circle cx="13" cy="35" r="2.6" fill="#fff3b0" stroke="#17233b"/><circle cx="23" cy="35" r="2.6" fill="#fff3b0" stroke="#17233b"/>
+</svg></div></div>
 <button id="toTop" type="button" aria-label="Back to top" title="Upar chalo">⬆</button><div id="cursorGlow"></div><canvas id="confettiCanvas"></canvas><div class="pathan-toast" id="pathanToast">Pathan Mode ON 🔥</div>
 
 <header>
@@ -717,12 +724,14 @@ Neeche koi sawaal select karo ya apna sawaal likho.</div>
     });
     const heroInner=document.querySelector('.hero-inner');
     const shapes=document.querySelectorAll('.shape');
-    let lastY=scrollY,tilt=0;
+    let lastY=scrollY,tilt=0,carDir=0;
     function onScroll(){
       const h=document.documentElement,max=h.scrollHeight-h.clientHeight;
       const p=max>0?scrollY/max:0;
       car.style.top=(p*100)+'%';
-      car.style.transform='translate(-50%,-50%) rotate('+(90+Math.max(-24,Math.min(24,(scrollY-lastY)*1.4)))+'deg)';
+      const delta=scrollY-lastY;
+      if(delta>2)carDir=0;else if(delta<-2)carDir=180;
+      car.style.transform='translate(-50%,-50%) rotate('+carDir+'deg)';
       fill.style.height=(p*100)+'%';
       toTop.classList.toggle('show',scrollY>650);
       if(!reduced){
