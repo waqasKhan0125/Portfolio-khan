@@ -223,10 +223,43 @@
   .service p{color:rgba(5,46,34,.78);font-weight:600;line-height:1.7}
   .service a{display:inline-block;margin-top:18px;font-weight:1000;color:#047857;text-decoration:none}
   .service a:hover{color:#b8860b}
+
+  /* ---------- unique scrolling ---------- */
+  html{scroll-padding-top:96px;scrollbar-color:#facc15 #022c22;scrollbar-width:thin}
+  ::-webkit-scrollbar{width:11px}
+  ::-webkit-scrollbar-track{background:#022c22}
+  ::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#facc15,#34d399);border-radius:99px;border:2.5px solid #022c22}
+  ::-webkit-scrollbar-thumb:hover{background:#fde68a}
+  /* scroll road with driving car */
+  #scrollRoad{position:fixed;right:14px;top:110px;bottom:110px;width:34px;z-index:90;pointer-events:none}
+  #scrollRoad .road{position:absolute;left:50%;top:0;bottom:0;width:14px;transform:translateX(-50%);border-radius:99px;background:rgba(2,44,34,.78);border:2px solid rgba(250,204,21,.65);overflow:hidden}
+  #scrollRoad .road::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:3px;transform:translateX(-50%);background:repeating-linear-gradient(180deg,#facc15 0 14px,transparent 14px 28px);opacity:.9}
+  #scrollRoad .fill{position:absolute;left:0;right:0;top:0;height:0;background:linear-gradient(180deg,rgba(250,204,21,.95),rgba(52,211,153,.85))}
+  #scrollCar{position:absolute;left:50%;top:0;width:34px;height:34px;transform:translate(-50%,-50%);display:grid;place-items:center;font-size:24px;filter:drop-shadow(0 6px 8px rgba(0,0,0,.45));transition:none;z-index:2}
+  #scrollRoad .stop{position:absolute;left:50%;width:13px;height:13px;border-radius:50%;background:#fff8e1;border:3px solid #047857;transform:translate(-50%,-50%);pointer-events:auto;cursor:pointer;padding:0;z-index:1}
+  #scrollRoad .stop:hover,#scrollRoad .stop.active{background:#facc15;border-color:#022c22;transform:translate(-50%,-50%) scale(1.35)}
+  #scrollRoad .stop::after{content:attr(data-label);position:absolute;right:22px;top:50%;transform:translateY(-50%) translateX(6px);background:#022c22;color:#fde68a;font:900 .72rem/1 inherit;padding:6px 10px;border-radius:999px;white-space:nowrap;opacity:0;pointer-events:none;transition:.22s}
+  #scrollRoad .stop:hover::after{opacity:1;transform:translateY(-50%) translateX(0)}
+  @media (max-width:760px){#scrollRoad{right:5px;top:96px;bottom:96px;width:26px}#scrollCar{font-size:20px}}
+  /* back to top */
+  #toTop{position:fixed;right:58px;bottom:24px;z-index:91;width:54px;height:54px;border-radius:50%;border:3px solid #facc15;background:#022c22;color:#facc15;font-size:22px;cursor:pointer;box-shadow:0 16px 32px rgba(0,0,0,.4);opacity:0;pointer-events:none;transform:translateY(18px) rotate(-8deg);transition:.35s cubic-bezier(.2,1.4,.4,1)}
+  #toTop.show{opacity:1;pointer-events:auto;transform:none}
+  #toTop:hover{transform:translateY(-5px) rotate(6deg);background:#065f46}
+  /* directional reveals + stagger */
+  .reveal.from-left{transform:translateX(-56px)}
+  .reveal.from-right{transform:translateX(56px)}
+  .reveal.from-zoom{transform:translateY(30px) scale(.94)}
+  .reveal.visible{transform:none}
+  .card,.service,.repo-card,.stat,.skill-card{transition:transform .55s cubic-bezier(.2,1.2,.4,1),opacity .55s ease}
+  .reveal:not(.visible) .card,.reveal:not(.visible) .service,.reveal:not(.visible) .stat{opacity:0;transform:translateY(28px)}
+  nav a.active{color:#facc15!important}
+  @media (prefers-reduced-motion:reduce){#scrollCar{transition:none}}
 </style>
 </head>
 <body>
-<div id="progress"></div><div id="cursorGlow"></div><canvas id="confettiCanvas"></canvas><div class="pathan-toast" id="pathanToast">Pathan Mode ON 🔥</div>
+<div id="progress"></div>
+<div id="scrollRoad" aria-hidden="false"><div class="road"><div class="fill" id="roadFill"></div></div><div id="scrollCar">🚗</div></div>
+<button id="toTop" type="button" aria-label="Back to top" title="Upar chalo">⬆</button><div id="cursorGlow"></div><canvas id="confettiCanvas"></canvas><div class="pathan-toast" id="pathanToast">Pathan Mode ON 🔥</div>
 
 <header>
   <a class="logo" href="#top" aria-label="Waqas Mahsood home"><span>W</span>Waqas Mahsood</a>
@@ -608,6 +641,73 @@ Neeche koi sawaal select karo ya apna sawaal likho.</div>
     if('IntersectionObserver' in window){
       new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){run();o.disconnect();}},{threshold:.35}).observe(stats);
     }else run();
+  })();
+
+  // Unique scrolling: road car, checkpoints, parallax, velocity tilt
+  (function(){
+    const road=document.getElementById('scrollRoad');
+    const car=document.getElementById('scrollCar');
+    const fill=document.getElementById('roadFill');
+    const toTop=document.getElementById('toTop');
+    const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const stops=[['about','About'],['projects','Projects'],['skills','Skills'],['services','Services'],['ask','Ask Waqas'],['github-live','GitHub'],['contact','Contact']];
+    const stopEls=stops.map(([id,label])=>{
+      const b=document.createElement('button');
+      b.type='button';b.className='stop';b.dataset.label=label;b.dataset.target=id;
+      b.setAttribute('aria-label','Go to '+label);
+      b.addEventListener('click',()=>document.getElementById(id)?.scrollIntoView({behavior:reduced?'auto':'smooth'}));
+      road.appendChild(b);return b;
+    });
+    function placeStops(){
+      const h=document.documentElement,max=h.scrollHeight-h.clientHeight;
+      stopEls.forEach(b=>{
+        const el=document.getElementById(b.dataset.target);if(!el)return;
+        const y=el.getBoundingClientRect().top+scrollY-90;
+        b.style.top=Math.max(0,Math.min(100,y/max*100))+'%';
+      });
+    }
+    // directional reveals
+    document.querySelectorAll('section.reveal').forEach((sec,i)=>{
+      sec.classList.add(i%3===0?'from-left':i%3===1?'from-right':'from-zoom');
+      sec.querySelectorAll('.card,.service,.stat,.skill-card').forEach((c,j)=>c.style.transitionDelay=(j*90)+'ms');
+    });
+    const heroInner=document.querySelector('.hero-inner');
+    const shapes=document.querySelectorAll('.shape');
+    let lastY=scrollY,tilt=0;
+    function onScroll(){
+      const h=document.documentElement,max=h.scrollHeight-h.clientHeight;
+      const p=max>0?scrollY/max:0;
+      car.style.top=(p*100)+'%';
+      car.style.transform='translate(-50%,-50%) rotate('+(90+Math.max(-24,Math.min(24,(scrollY-lastY)*1.4)))+'deg)';
+      fill.style.height=(p*100)+'%';
+      toTop.classList.toggle('show',scrollY>650);
+      if(!reduced){
+        if(heroInner&&scrollY<innerHeight){
+          heroInner.style.transform='translateY('+(scrollY*.22)+'px)';
+          heroInner.style.opacity=1-scrollY/(innerHeight*.85);
+        }
+        shapes.forEach(sh=>{
+          const d=+sh.dataset.depth||10;
+          sh.style.translate='0 '+(scrollY*d/90)+'px';
+        });
+        tilt+=((Math.max(-1.6,Math.min(1.6,(scrollY-lastY)*.045)))-tilt)*.12;
+        document.querySelectorAll('section.reveal.visible').forEach(sec=>sec.style.transform='skewY('+tilt+'deg)');
+      }
+      // active stop + nav
+      let current=null;
+      stops.forEach(([id])=>{
+        const el=document.getElementById(id);
+        if(el&&el.getBoundingClientRect().top<innerHeight*.45)current=id;
+      });
+      stopEls.forEach(b=>b.classList.toggle('active',b.dataset.target===current));
+      document.querySelectorAll('nav a[href^="#"]').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+current));
+      lastY=scrollY;
+    }
+    addEventListener('scroll',()=>requestAnimationFrame(onScroll),{passive:true});
+    addEventListener('resize',()=>{placeStops();onScroll();});
+    toTop.addEventListener('click',()=>scrollTo({top:0,behavior:reduced?'auto':'smooth'}));
+    placeStops();onScroll();
+    setTimeout(placeStops,600);
   })();
 </script>
 </body>
