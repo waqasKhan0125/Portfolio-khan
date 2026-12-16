@@ -165,9 +165,36 @@
   .avatar-photo figcaption{position:absolute;left:0;right:0;bottom:0;padding:38px 20px 16px;background:linear-gradient(180deg,transparent,rgba(2,44,34,.92));color:#fff8e1;font-weight:1000}
   .avatar-photo figcaption small{display:block;color:#fde68a;font-weight:900;margin-top:3px}
   @media (max-width:760px){.hero-photo{width:148px;height:148px}}
+
+  /* ---------- unique extras ---------- */
+  #progress{position:fixed;top:0;left:0;height:4px;width:0;background:linear-gradient(90deg,#facc15,#34d399);z-index:100;box-shadow:0 2px 10px rgba(250,204,21,.6)}
+  #cursorGlow{position:fixed;width:340px;height:340px;border-radius:50%;pointer-events:none;z-index:1;background:radial-gradient(circle,rgba(250,204,21,.16),transparent 65%);transform:translate(-50%,-50%);left:-400px;top:-400px}
+  .terminal{background:#022c22;border:2px solid rgba(250,204,21,.55);border-radius:28px;box-shadow:var(--shadow);overflow:hidden;margin-top:42px}
+  .term-bar{display:flex;align-items:center;gap:8px;padding:14px 18px;background:rgba(255,248,225,.08);border-bottom:1px solid rgba(250,204,21,.3);font-weight:900;color:#fde68a}
+  .term-bar i{width:12px;height:12px;border-radius:50%;display:block}
+  .term-body{padding:22px;min-height:230px;max-height:360px;overflow:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.95rem;line-height:1.65;color:#d1fae5}
+  .term-body .q{color:#fde68a;font-weight:700;margin-top:14px}
+  .term-body .a{color:#ecfdf5;white-space:pre-wrap}
+  .term-chips{display:flex;flex-wrap:wrap;gap:9px;padding:0 22px 18px}
+  .term-chips button{font:inherit;font-weight:900;font-size:.88rem;background:rgba(255,248,225,.94);color:var(--ink);border:0;border-radius:999px;padding:9px 14px;cursor:pointer;min-height:40px}
+  .term-chips button:hover{background:#facc15;transform:translateY(-2px)}
+  .term-form{display:flex;gap:10px;padding:0 22px 22px}
+  .term-form input{flex:1;min-width:0;font:inherit;font-weight:700;padding:13px 16px;border-radius:999px;border:2px solid rgba(250,204,21,.5);background:rgba(255,255,255,.08);color:#fff;outline:none}
+  .term-form input::placeholder{color:rgba(236,253,245,.6)}
+  .term-form button{font:inherit;font-weight:1000;background:#facc15;color:var(--ink);border:0;border-radius:999px;padding:13px 20px;cursor:pointer}
+  .repo-grid{margin-top:42px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
+  .repo-card{background:rgba(255,251,235,.97);color:var(--ink);border:2px solid rgba(250,204,21,.45);border-radius:24px;padding:24px;box-shadow:var(--shadow);transition:transform .25s}
+  .repo-card:hover{transform:translateY(-7px) rotate(-.5deg)}
+  .repo-card h3{font-size:1.18rem;margin-bottom:8px;word-break:break-word}
+  .repo-card p{color:rgba(5,46,34,.78);font-weight:600;line-height:1.65;min-height:52px}
+  .repo-meta{display:flex;gap:14px;flex-wrap:wrap;margin-top:14px;font-weight:900;font-size:.88rem;color:#047857}
+  #confettiCanvas{position:fixed;inset:0;pointer-events:none;z-index:200}
+  .pathan-toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,140%);background:#facc15;color:var(--ink);font-weight:1000;padding:14px 22px;border-radius:999px;box-shadow:0 18px 36px rgba(0,0,0,.35);z-index:201;transition:transform .45s cubic-bezier(.2,1.5,.4,1);text-align:center;max-width:92vw}
+  .pathan-toast.show{transform:translate(-50%,0)}
 </style>
 </head>
 <body>
+<div id="progress"></div><div id="cursorGlow"></div><canvas id="confettiCanvas"></canvas><div class="pathan-toast" id="pathanToast">Pathan Mode ON 🔥</div>
 
 <header>
   <a class="logo" href="#top" aria-label="Waqas Mahsood home"><span>W</span>Waqas Mahsood</a>
@@ -320,6 +347,40 @@
   </section>
 
 
+
+  <section id="ask" class="reveal" aria-labelledby="ask-heading">
+    <p class="kicker">Ask Waqas</p>
+    <h2 id="ask-heading">Sawaal poochho,<br />jawab yahin mile ga.</h2>
+    <p class="lead">Ye mera chhota sa terminal hai — skills, project, contact ya game ke baray me poochho.</p>
+    <div class="terminal">
+      <div class="term-bar"><i style="background:#ef4444"></i><i style="background:#facc15"></i><i style="background:#34d399"></i><span>waqas@portfolio:~</span></div>
+      <div class="term-body" id="termBody" aria-live="polite">
+        <div class="a">Assalam-o-Alaikum! Main Waqas Mahsood, Software Engineer from Pakistan.
+Neeche koi sawaal select karo ya apna sawaal likho.</div>
+      </div>
+      <div class="term-chips">
+        <button type="button" data-q="Tumhari skills kya hain?">Skills?</button>
+        <button type="button" data-q="SchoolFlow project kya hai?">SchoolFlow?</button>
+        <button type="button" data-q="Contact kaise karoon?">Contact?</button>
+        <button type="button" data-q="Game kaise kheloon?">Game?</button>
+        <button type="button" data-q="Hire kyun karoon?">Hire kyun?</button>
+      </div>
+      <form class="term-form" id="termForm">
+        <input id="termInput" type="text" placeholder="Apna sawaal likho… e.g. skills, project, contact" aria-label="Ask Waqas a question" autocomplete="off" />
+        <button type="submit">Poochho →</button>
+      </form>
+    </div>
+  </section>
+
+  <section id="github-live" class="reveal" aria-labelledby="github-heading">
+    <p class="kicker">Live from GitHub</p>
+    <h2 id="github-heading">Mera code,<br />live yahin.</h2>
+    <p class="lead">Ye repositories seedha mere GitHub se live aa rahi hain — jo naya banaoonga, yahan khud nazar aaye ga.</p>
+    <div class="repo-grid" id="repoGrid">
+      <article class="repo-card"><h3>Loading repositories…</h3><p>GitHub se live data aa raha hai.</p></article>
+    </div>
+  </section>
+
   <section class="reveal" aria-labelledby="game-heading">
     <div class="about-card" style="margin-top:0;text-align:center;grid-template-columns:1fr">
       <div>
@@ -372,6 +433,82 @@
     });
   }, { threshold: 0.14 });
   document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+  // Scroll progress + cursor glow
+  const progress=document.getElementById('progress');
+  const glow=document.getElementById('cursorGlow');
+  addEventListener('scroll',()=>{
+    const h=document.documentElement;
+    progress.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+  },{passive:true});
+  if(matchMedia('(pointer:fine)').matches){
+    addEventListener('pointermove',e=>{glow.style.left=e.clientX+'px';glow.style.top=e.clientY+'px';},{passive:true});
+  }
+
+  // Ask Waqas terminal
+  const termBody=document.getElementById('termBody');
+  const answers=[
+    [/skill|tech|stack|language|aata|ata/i,'Meri skills: HTML, CSS, JavaScript, TypeScript, React, Next.js, Node.js, NestJS, REST APIs, SQLite, Prisma, Electron, Git aur GitHub.\nFrontend se backend aur desktop tak — full product bana sakta hoon.'],
+    [/school|project|schoolflow/i,'SchoolFlow mera featured project hai — offline school management system.\nNext.js + React interface, NestJS backend, SQLite + Prisma database, aur Electron desktop app. Internet ke baghair bhi chalta hai.'],
+    [/contact|email|whatsapp|linkedin|phone|number/i,'Contact yahan hai:\nEmail: muhammadwaqasmahsood@gmail.com\nWhatsApp: 0332 9247214\nLinkedIn: linkedin.com/in/muhammad-waqas-a47bb5448\nGitHub: github.com/waqasKhan0125'],
+    [/game|khel|car|play/i,'Game khelnay ke liye "Play my portfolio game" button dabao.\nWASD/arrow keys ya press-and-hold se car chalao, Shift se nitro, saaray 4 stops visit karo aur 10 coins collect karo — Mission Complete par trophy mile gi!'],
+    [/hire|job|work|kaam|freelance/i,'Mujhe hire is liye karo ke main sirf design nahi, complete working product banata hoon — jaise SchoolFlow, jo offline bhi chalta hai.\nIdea ho to email ya WhatsApp par baat karte hain.'],
+    [/pakistan|kahan|location|city/i,'Main Pakistan se hoon, aur duniya bhar ke clients ke saath remote kaam kar sakta hoon.'],
+    [/naam|name|kon|kaun|who/i,'Mera naam Waqas Mahsood hai — dost mujhe Pathan kehte hain. Software Engineer, Pakistan.'],
+    [/photo|tasveer/i,'Photo upar hero me lagi hai, gold ring wali. Kaisi lagi?'],
+    [/salam|hello|hi|hy/i,'Wa-Alaikum-Assalam! Khush aamdeed mere portfolio par. Skills, project ya contact — kya jaanna hai?']
+  ];
+  function askWaqas(q){
+    const qEl=document.createElement('div');qEl.className='q';qEl.textContent='> '+q;termBody.appendChild(qEl);
+    const hit=answers.find(([re])=>re.test(q));
+    const text=hit?hit[1]:'Acha sawaal! Is ka jawab main khud doon ga — email ya WhatsApp par poochh lo.\nFilhaal skills, SchoolFlow, contact ya game ke baray me poochh kar dekho.';
+    const aEl=document.createElement('div');aEl.className='a';termBody.appendChild(aEl);
+    let i=0;const iv=setInterval(()=>{aEl.textContent=text.slice(0,++i);termBody.scrollTop=termBody.scrollHeight;if(i>=text.length)clearInterval(iv);},12);
+    termBody.scrollTop=termBody.scrollHeight;
+  }
+  document.querySelectorAll('.term-chips button').forEach(b=>b.addEventListener('click',()=>askWaqas(b.dataset.q)));
+  document.getElementById('termForm').addEventListener('submit',e=>{
+    e.preventDefault();const inp=document.getElementById('termInput');
+    if(inp.value.trim()){askWaqas(inp.value.trim());inp.value='';}
+  });
+
+  // Live GitHub repositories
+  fetch('https://api.github.com/users/waqasKhan0125/repos?sort=updated&per_page=6')
+    .then(r=>{if(!r.ok)throw new Error(r.status);return r.json();})
+    .then(repos=>{
+      const grid=document.getElementById('repoGrid');grid.innerHTML='';
+      repos.filter(r=>!r.fork).slice(0,6).forEach(r=>{
+        const card=document.createElement('article');card.className='repo-card';
+        const h=document.createElement('h3');h.textContent=r.name;
+        const p=document.createElement('p');p.textContent=r.description||'Mera GitHub project — code dekhne ke liye click karo.';
+        const meta=document.createElement('div');meta.className='repo-meta';
+        meta.innerHTML='<span>'+(r.language||'Code')+'</span><span>★ '+r.stargazers_count+'</span><span>⑂ '+r.forks_count+'</span>';
+        const a=document.createElement('a');a.className='project-link';a.href=r.html_url;a.target='_blank';a.rel='noreferrer';a.textContent='GitHub par dekho ↗';
+        card.append(h,p,meta,a);grid.appendChild(card);
+      });
+      if(!grid.children.length)throw new Error('empty');
+    })
+    .catch(()=>{
+      document.getElementById('repoGrid').innerHTML='<article class="repo-card"><h3>School-Management-System</h3><p>SchoolFlow — offline school management system.</p><a class="project-link" href="https://github.com/waqasKhan0125" target="_blank" rel="noreferrer">GitHub par dekho ↗</a></article>';
+    });
+
+  // Pathan Mode: photo par 5 clicks = confetti
+  let photoClicks=0;
+  const photo=document.querySelector('.hero-photo');
+  if(photo)photo.addEventListener('click',()=>{
+    if(++photoClicks<5)return;photoClicks=0;
+    const cv=document.getElementById('confettiCanvas'),cx=cv.getContext('2d');
+    cv.width=innerWidth;cv.height=innerHeight;
+    const parts=Array.from({length:180},()=>({x:Math.random()*cv.width,y:-20-Math.random()*cv.height*.4,vx:(Math.random()-.5)*3,vy:2+Math.random()*4,s:5+Math.random()*7,c:['#facc15','#34d399','#fff8e1','#14b8a6'][Math.floor(Math.random()*4)],r:Math.random()*Math.PI}));
+    const toast=document.getElementById('pathanToast');toast.classList.add('show');
+    setTimeout(()=>toast.classList.remove('show'),3200);
+    const t0=performance.now();
+    (function anim(now){
+      cx.clearRect(0,0,cv.width,cv.height);
+      parts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.r+=.08;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.fillRect(-p.s/2,-p.s/2,p.s,p.s*.62);cx.restore();});
+      if(now-t0<3400)requestAnimationFrame(anim);else cx.clearRect(0,0,cv.width,cv.height);
+    })(t0);
+  });
 </script>
 </body>
 </html>
