@@ -696,17 +696,6 @@
     label(845,296,"GitHub");
 
     /* coins */
-    /* rival drives the loop */
-    (function(){
-      var target=rivalPath[rival.wp],rdx=target[0]-rival.x,rdy=target[1]-rival.y,rd=Math.hypot(rdx,rdy);
-      if(rd<26){rival.wp=(rival.wp+1)%rivalPath.length;}
-      else{rival.x+=rdx/rd*rival.speed*dt;rival.y+=rdy/rd*rival.speed*dt;rival.a=Math.atan2(rdy,rdx);}
-      if(Math.hypot(car.x-rival.x,car.y-rival.y)<46){
-        car.vx+=(car.x-rival.x)*4.2;car.vy+=(car.y-rival.y)*4.2;
-        burst(car.x,car.y-14,10,["#facc15","#fff","#8b5cf6"],2.4);beep(196,.16,"square",.1,0);
-        if(!rivalHit){rivalHit=true;showToast("<span>Rival se takkar!</span> Sambhal ke chalao 😄");}
-      }
-    })();
     coins.forEach(function(c){
       if(c.got)return;
       var bob=reduced?0:Math.sin(t*3+c.ph)*5;
@@ -785,18 +774,7 @@
       rr(mx,my,mw,mh,14,"rgba(255,251,235,.92)",INK,3);
       poly([[mx+mw/2,my+10],[mx+mw-10,my+mh/2],[mx+mw/2,my+mh-10],[mx+10,my+mh/2]],night?"#065f46":"#58c98b",INK,2.5);
       zones.forEach(function(z){circle(mx+10+(z.x-60)/880*(mw-20),my+10+(z.y-78)/522*(mh-20),4,visited[z.name]?"#facc15":"#fff",INK,2);});
-      /* rival drives the loop */
-    (function(){
-      var target=rivalPath[rival.wp],rdx=target[0]-rival.x,rdy=target[1]-rival.y,rd=Math.hypot(rdx,rdy);
-      if(rd<26){rival.wp=(rival.wp+1)%rivalPath.length;}
-      else{rival.x+=rdx/rd*rival.speed*dt;rival.y+=rdy/rd*rival.speed*dt;rival.a=Math.atan2(rdy,rdx);}
-      if(Math.hypot(car.x-rival.x,car.y-rival.y)<46){
-        car.vx+=(car.x-rival.x)*4.2;car.vy+=(car.y-rival.y)*4.2;
-        burst(car.x,car.y-14,10,["#facc15","#fff","#8b5cf6"],2.4);beep(196,.16,"square",.1,0);
-        if(!rivalHit){rivalHit=true;showToast("<span>Rival se takkar!</span> Sambhal ke chalao 😄");}
-      }
-    })();
-    coins.forEach(function(c){if(!c.got)circle(mx+10+(c.x-60)/880*(mw-20),my+10+(c.y-78)/522*(mh-20),2.2,"#facc15");});
+      coins.forEach(function(c){if(!c.got)circle(mx+10+(c.x-60)/880*(mw-20),my+10+(c.y-78)/522*(mh-20),2.2,"#facc15");});
       circle(mx+10+(car.x-60)/880*(mw-20),my+10+(car.y-78)/522*(mh-20),5.5,carBody,INK,2.5);
     })();
   }
@@ -963,17 +941,6 @@
   function resetGame(){
     car={x:500,y:520,a:-Math.PI/2,vx:0,vy:0};currentZone=null;keys={};pointerTarget=null;
     score=0;scoreEl.textContent="0";visited={};missionDone=false;startedAt=null;elapsed=0;boostSeen=false;
-    /* rival drives the loop */
-    (function(){
-      var target=rivalPath[rival.wp],rdx=target[0]-rival.x,rdy=target[1]-rival.y,rd=Math.hypot(rdx,rdy);
-      if(rd<26){rival.wp=(rival.wp+1)%rivalPath.length;}
-      else{rival.x+=rdx/rd*rival.speed*dt;rival.y+=rdy/rd*rival.speed*dt;rival.a=Math.atan2(rdy,rdx);}
-      if(Math.hypot(car.x-rival.x,car.y-rival.y)<46){
-        car.vx+=(car.x-rival.x)*4.2;car.vy+=(car.y-rival.y)*4.2;
-        burst(car.x,car.y-14,10,["#facc15","#fff","#8b5cf6"],2.4);beep(196,.16,"square",.1,0);
-        if(!rivalHit){rivalHit=true;showToast("<span>Rival se takkar!</span> Sambhal ke chalao 😄");}
-      }
-    })();
     coins.forEach(function(c){c.got=false;});particles=[];skids=[];confetti=[];rival={x:215,y:420,a:0,wp:1,speed:98};rivalHit=false;
     timerEl.textContent="⏱ 00:00";speedEl.textContent="0 km/h";updateMission();
     document.getElementById("winOverlay").classList.remove("show");
