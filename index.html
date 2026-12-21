@@ -362,6 +362,18 @@
     .term-bar{font-size:.85rem}
     .repo-card p{min-height:0}
   }
+
+  /* ---------- smooth scroll on mobile ---------- */
+  @media (max-width:760px){
+    header{backdrop-filter:none;background:rgba(3,38,29,.97)}
+    .reveal{transition:opacity .45s ease,transform .45s ease}
+    .reveal.from-left,.reveal.from-right{transform:translateY(24px)}
+    .card,.service,.repo-card,.stat{box-shadow:0 10px 24px rgba(0,0,0,.22);transition-delay:0ms!important}
+    .about-card,.terminal{box-shadow:0 12px 28px rgba(0,0,0,.25)}
+    .badge{animation:none}
+    .hero-photo{animation:none}
+    .marquee-track{animation-duration:30s}
+  }
 </style>
 </head>
 <body>
@@ -798,7 +810,7 @@ Neeche koi sawaal select karo ya apna sawaal likho.</div>
       car.style.transform='translate(-50%,-50%) rotate('+carDir+'deg)';
       fill.style.height=(p*100)+'%';
       toTop.classList.toggle('show',scrollY>650);
-      if(!reduced){
+      if(!reduced&&!matchMedia('(max-width:760px)').matches){
         if(heroInner&&scrollY<innerHeight){
           heroInner.style.transform='translateY('+(scrollY*.22)+'px)';
           heroInner.style.opacity=1-scrollY/(innerHeight*.85);
