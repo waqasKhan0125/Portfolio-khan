@@ -703,7 +703,7 @@
     /* boost pads */
     boostPads.forEach(function(pad){
       ctx.save();ctx.translate(pad.x,pad.y);ctx.rotate(pad.a+Math.PI/2);
-      ctx.fillStyle="rgba(0,113,227,.85)";ctx.beginPath();ctx.roundRect(-26,-16,52,32,10);ctx.fill();
+      ctx.fillStyle="rgba(0,113,227,.85)";ctx.beginPath();ctx.rect(-26,-16,52,32);ctx.fill();
       ctx.fillStyle="#fff";ctx.font="900 20px system-ui";ctx.textAlign="center";ctx.fillText("»»",0,7);
       ctx.restore();
     });
