@@ -298,6 +298,60 @@
     .tagline{margin-inline:auto}
     .actions,.badges{justify-content:center}
   }
+
+  /* ---------- mobile responsive polish ---------- */
+  html,body{overflow-x:hidden;max-width:100%}
+  img{max-width:100%}
+  @media (max-width:640px){
+    header{padding:11px 14px;gap:10px}
+    .logo{font-size:1rem;white-space:nowrap}
+    .nav-cta{padding:8px 13px;font-size:.88rem;white-space:nowrap}
+    .hero{padding:104px 16px 56px}
+    .hero-inner .hero-photo{width:min(218px,72vw);margin-bottom:22px}
+    .available{font-size:.78rem;padding:8px 13px}
+    .hello{font-size:.7rem;padding:7px 12px}
+    h1{font-size:clamp(2.55rem,14.5vw,3.6rem);line-height:1.0}
+    .role{font-size:1.12rem;margin-top:16px}
+    .typing{font-size:1rem}
+    .tagline{font-size:.98rem;line-height:1.6}
+    .actions{gap:10px;margin-top:24px}
+    .actions .btn{flex:1 1 42%;justify-content:center;padding:14px 12px;font-size:.94rem;text-align:center}
+    .badges{gap:8px;margin-top:22px}
+    .badge{font-size:.8rem;padding:7px 11px}
+    .marquee{transform:rotate(-1deg) scale(1.05)}
+    .marquee-track{padding:11px 0;font-size:.85rem}
+    section{padding:56px 18px}
+    h2{font-size:clamp(1.95rem,9vw,2.5rem)}
+    .lead{font-size:1rem;line-height:1.65}
+    .grid,.repo-grid,.services{grid-template-columns:1fr;gap:16px;margin-top:30px}
+    .card,.service,.repo-card{padding:22px;border-radius:22px}
+    .card:hover,.service:hover,.repo-card:hover{transform:none}
+    .stats{grid-template-columns:1fr 1fr;gap:12px;margin-top:30px}
+    .stat{padding:20px 12px}
+    .stat b{font-size:2rem}
+    .about-card{padding:26px 20px;gap:24px;border-radius:26px}
+    .avatar-photo{max-width:320px;margin:0 auto;width:100%}
+    .terminal{border-radius:22px;margin-top:30px}
+    .term-body{padding:17px;font-size:.88rem;min-height:190px}
+    .term-chips{padding:0 17px 14px}
+    .term-chips button{font-size:.82rem;padding:8px 12px}
+    .term-form{flex-direction:column;padding:0 17px 18px}
+    .term-form button{width:100%;padding:14px}
+    #scrollRoad{right:2px;top:86px;bottom:86px;width:20px;opacity:.85}
+    #scrollRoad .road{width:10px}
+    #scrollCar{width:26px;height:26px}
+    #scrollCar svg{width:22px;height:25px}
+    #scrollRoad .stop{width:10px;height:10px}
+    #scrollRoad .stop::after{display:none}
+    #toTop{right:30px;bottom:18px;width:48px;height:48px;font-size:19px}
+    #cursorGlow{display:none}
+    footer{padding:28px 16px 38px;font-size:.92rem}
+  }
+  @media (max-width:380px){
+    .stats{grid-template-columns:1fr 1fr}
+    .actions .btn{flex-basis:100%}
+    h1{font-size:2.45rem}
+  }
 </style>
 </head>
 <body>
