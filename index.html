@@ -374,6 +374,18 @@
     .hero-photo{animation:none}
     .marquee-track{animation-duration:30s}
   }
+
+  /* ---------- extra light mobile scroll ---------- */
+  @media (max-width:760px){
+    .shape,.scroll-hint{display:none!important}
+    .hero-photo::before{animation:none}
+    .available i{animation:none}
+    .reveal,.reveal.from-left,.reveal.from-right,.reveal.from-zoom{transform:none;transition:opacity .35s ease}
+    .reveal:not(.visible) .card,.reveal:not(.visible) .service,.reveal:not(.visible) .stat{opacity:1;transform:none}
+    .card,.service,.repo-card,.stat,.skill-card{transition:none;box-shadow:0 6px 16px rgba(0,0,0,.18)}
+    h1{text-shadow:0 2px 0 rgba(52,211,153,.85),0 8px 20px rgba(0,0,0,.35)}
+    #progress{box-shadow:none}
+  }
 </style>
 </head>
 <body>
@@ -822,7 +834,8 @@ Neeche koi sawaal select karo ya apna sawaal likho.</div>
         tilt+=((Math.max(-1.6,Math.min(1.6,(scrollY-lastY)*.045)))-tilt)*.12;
         document.querySelectorAll('section.reveal.visible').forEach(sec=>sec.style.transform='skewY('+tilt+'deg)');
       }
-      // active stop + nav
+      // active stop + nav (skip measuring on mobile for smooth scroll)
+      if(matchMedia('(max-width:760px)').matches){lastY=scrollY;return;}
       let current=null;
       stops.forEach(([id])=>{
         const el=document.getElementById(id);
@@ -832,7 +845,7 @@ Neeche koi sawaal select karo ya apna sawaal likho.</div>
       document.querySelectorAll('nav a[href^="#"]').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+current));
       lastY=scrollY;
     }
-    addEventListener('scroll',()=>requestAnimationFrame(onScroll),{passive:true});
+    let ticking=false;addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(()=>{onScroll();ticking=false;});}},{passive:true});
     addEventListener('resize',()=>{placeStops();onScroll();});
     toTop.addEventListener('click',()=>scrollTo({top:0,behavior:reduced?'auto':'smooth'}));
     placeStops();onScroll();
