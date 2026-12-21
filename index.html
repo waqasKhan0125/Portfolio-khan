@@ -398,7 +398,7 @@
 <rect x="11.5" y="19" width="13" height="9" rx="3.5" fill="#facc15" stroke="#17233b" stroke-width="1.6"/>
 <circle cx="13" cy="35" r="2.6" fill="#fff3b0" stroke="#17233b"/><circle cx="23" cy="35" r="2.6" fill="#fff3b0" stroke="#17233b"/>
 </svg></div></div>
-<button id="toTop" type="button" aria-label="Back to top" title="Upar chalo">⬆</button><div id="cursorGlow"></div><canvas id="confettiCanvas"></canvas><div class="pathan-toast" id="pathanToast">Pathan Mode ON 🔥</div>
+<button id="toTop" type="button" aria-label="Back to top" title="Upar chalo">⬆</button><div id="cursorGlow"></div><canvas id="confettiCanvas"></canvas>
 
 <header>
   <a class="logo" href="#top" aria-label="Waqas Mahsood home"><span>W</span>Waqas Mahsood</a>
@@ -737,7 +737,6 @@ Neeche koi sawaal select karo ya apna sawaal likho.</div>
     const cv=document.getElementById('confettiCanvas'),cx=cv.getContext('2d');
     cv.width=innerWidth;cv.height=innerHeight;
     const parts=Array.from({length:180},()=>({x:Math.random()*cv.width,y:-20-Math.random()*cv.height*.4,vx:(Math.random()-.5)*3,vy:2+Math.random()*4,s:5+Math.random()*7,c:['#facc15','#34d399','#fff8e1','#14b8a6'][Math.floor(Math.random()*4)],r:Math.random()*Math.PI}));
-    const toast=document.getElementById('pathanToast');toast.classList.add('show');
     setTimeout(()=>toast.classList.remove('show'),3200);
     const t0=performance.now();
     (function anim(now){
