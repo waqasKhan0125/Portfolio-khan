@@ -737,7 +737,6 @@ Neeche koi sawaal select karo ya apna sawaal likho.</div>
     const cv=document.getElementById('confettiCanvas'),cx=cv.getContext('2d');
     cv.width=innerWidth;cv.height=innerHeight;
     const parts=Array.from({length:180},()=>({x:Math.random()*cv.width,y:-20-Math.random()*cv.height*.4,vx:(Math.random()-.5)*3,vy:2+Math.random()*4,s:5+Math.random()*7,c:['#facc15','#34d399','#fff8e1','#14b8a6'][Math.floor(Math.random()*4)],r:Math.random()*Math.PI}));
-    setTimeout(()=>toast.classList.remove('show'),3200);
     const t0=performance.now();
     (function anim(now){
       cx.clearRect(0,0,cv.width,cv.height);
